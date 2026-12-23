@@ -888,3 +888,155 @@ body::before {
     width: 100px;
   }
 }
+/* =========================================================
+   ДОПОЛНЕНИЯ: ДЖОКЕРЫ, ×2 РАУНД, «КТО ТАК ОТВЕТИЛ?», НОМИНАЦИИ
+   ========================================================= */
+
+/* 1. Джокеры («50/50» и «Удвоение») на телефоне */
+.joker-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.joker-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--gold);
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.20), rgba(13, 50, 43, 0.90));
+  color: var(--gold-light);
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  transition: transform 0.14s ease, box-shadow 0.15s ease, opacity 0.2s ease, background 0.15s ease;
+}
+
+.joker-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-gold);
+}
+
+.joker-btn.active {
+  background: linear-gradient(135deg, var(--gold-light), var(--gold));
+  color: var(--text-dark);
+  border-color: #fff3c4;
+  box-shadow: 0 0 20px rgba(243, 217, 130, 0.55);
+}
+
+.joker-btn.used,
+.joker-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  border-color: var(--gold-dim);
+  box-shadow: none;
+}
+
+/* Варианты, убранные джокером «50/50» */
+.phone-btn.eliminated {
+  opacity: 0.16;
+  pointer-events: none;
+  filter: grayscale(100%);
+  transform: scale(0.95);
+}
+
+/* 2. Догоняющий бонус (последний раунд ×2) */
+.x2-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, #facc15, #ea580c);
+  color: #1a0f00;
+  font-size: 0.88rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  box-shadow: 0 0 18px rgba(250, 204, 21, 0.55);
+  animation: x2Pulse 1.1s ease-in-out infinite alternate;
+}
+
+@keyframes x2Pulse {
+  from { transform: scale(1); }
+  to { transform: scale(1.06); }
+}
+
+.tv-question-wrap.final-round .q-box {
+  border-color: #facc15;
+  box-shadow: var(--shadow-card), 0 0 36px rgba(250, 204, 21, 0.32);
+}
+
+/* 3. «Кто так ответил?» — подсветка аватарок на кнопках ТВ */
+.vote-avatar.correct-vote {
+  border-color: var(--success);
+  box-shadow: 0 0 12px rgba(52, 211, 153, 0.7);
+}
+
+.vote-avatar.wrong-vote {
+  border-color: var(--danger);
+  opacity: 0.9;
+}
+
+.vote-avatar.doubled {
+  outline: 2px solid #facc15;
+  outline-offset: 2px;
+}
+
+/* 4. Номинации в финале */
+.awards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  width: 100%;
+  max-width: 960px;
+  margin: 22px auto 0;
+}
+
+.award-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 20px 16px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(160deg, rgba(212, 175, 55, 0.14), rgba(13, 50, 43, 0.88));
+  border: 1.5px solid var(--gold-dim);
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+}
+
+.award-icon {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.award-title {
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: var(--gold-light);
+}
+
+.award-winner {
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.award-meta {
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+@media (max-width: 600px) {
+  .awards-grid {
+    grid-template-columns: 1fr;
+  }
+}
