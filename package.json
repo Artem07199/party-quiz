@@ -1,0 +1,16 @@
+{
+  "name": "party-quiz-render",
+  "version": "1.0.0",
+  "description": "ПАТИ-КВИЗ — Прайм-тайм ТВ-шоу (Node.js + Socket.io для Render)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "socket.io": "^4.7.5"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
