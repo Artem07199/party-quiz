@@ -532,3 +532,127 @@ body::before {
     justify-content: flex-start;
   }
 }
+/* Панель джокеров на телефоне */
+.jokers-bar {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 12px;
+}
+
+.joker-btn {
+  flex: 1;
+  padding: 12px 16px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--gold);
+  background: var(--surface);
+  color: var(--gold-light);
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.2s ease, background 0.2s ease;
+}
+
+.joker-btn.active-joker {
+  background: linear-gradient(135deg, var(--gold-light), var(--gold));
+  color: var(--text-dark);
+  box-shadow: 0 0 18px rgba(243, 217, 130, 0.5);
+}
+
+.joker-btn:disabled:not(.active-joker) {
+  opacity: 0.35;
+  border-color: var(--gold-dim);
+  cursor: not-allowed;
+}
+
+/* Убранные варианты после 50/50 */
+.option-btn.eliminated {
+  opacity: 0.22;
+  filter: grayscale(1);
+  pointer-events: none;
+  text-decoration: line-through;
+}
+
+/* Бейдж «Финальный раунд x2» */
+.bonus-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 16px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, var(--gold-light), var(--gold));
+  color: var(--text-dark);
+  font-weight: 800;
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.45);
+  animation: pulse 1.2s infinite alternate;
+}
+
+/* Мини-аватарки на кнопках («Кто так ответил?») */
+.answer-avatars {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.mini-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--bg-deep);
+  border: 2px solid var(--gold-light);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4);
+  animation: popIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes popIn {
+  from { transform: scale(0); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* Карточки номинаций в финале */
+.awards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.award-card {
+  padding: 18px 20px;
+  background: var(--surface);
+  border: 1.5px solid var(--gold-dim);
+  border-radius: var(--radius-md);
+  text-align: center;
+  box-shadow: var(--shadow-card);
+}
+
+.award-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--gold-light);
+  margin-bottom: 6px;
+}
+
+.award-player {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.award-detail {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
