@@ -1,6 +1,6 @@
 /* =========================================================
    ПАТИ-КВИЗ: НОВОГОДНИЙ ВЫПУСК (Изумруд и Золото)
-   Полный единый файл стилей (ТВ-экран + Телефон + Фиксы)
+   Полностью подогнано под классы index-6.html (ТВ + Телефон)
    ========================================================= */
 
 :root {
@@ -8,29 +8,29 @@
   --bg-deep: #071e1a;
   --bg-mid: #0d322b;
   --bg-light: #14463c;
-  --surface: rgba(13, 50, 43, 0.72);
-  --surface-strong: rgba(10, 38, 33, 0.88);
+  --surface: rgba(13, 50, 43, 0.76);
+  --surface-strong: rgba(10, 38, 33, 0.90);
   --surface-glass: rgba(255, 255, 255, 0.06);
 
   /* Золотые акценты */
   --gold: #d4af37;
   --gold-light: #f3d982;
-  --gold-dim: rgba(212, 175, 55, 0.35);
+  --gold-dim: rgba(212, 175, 55, 0.38);
   --gold-glow: rgba(243, 217, 130, 0.25);
 
   /* Текст */
   --text-main: #f8f6ee;
-  --text-muted: #b8c9c2;
+  --muted: #b8c9c2;
   --text-dark: #071e1a;
 
-  /* Цвета вариантов ответов (A, Б, В, Г) */
-  --opt-a: #9e2a2b;      /* Рубиновый / гранатовый */
+  /* Цвета вариантов ответов (A, B, C, D) */
+  --opt-a: #9e2a2b;
   --opt-a-light: #c84b4c;
-  --opt-b: #d49b27;      /* Тёплый янтарь / золото */
+  --opt-b: #d49b27;
   --opt-b-light: #f2c45a;
-  --opt-c: #1f6f5c;      /* Хвойный изумруд */
+  --opt-c: #1f6f5c;
   --opt-c-light: #359c83;
-  --opt-d: #3c6e71;      /* Морозный тил */
+  --opt-d: #3c6e71;
   --opt-d-light: #5c9ea2;
 
   /* Статусы */
@@ -44,15 +44,14 @@
   --radius-md: 16px;
   --radius-lg: 24px;
   --radius-pill: 999px;
-  --shadow-card: 0 12px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(243, 217, 130, 0.2);
+  --shadow-card: 0 12px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(243, 217, 130, 0.18);
   --shadow-gold: 0 0 24px rgba(212, 175, 55, 0.22);
 
-  /* Шрифт */
   --font-main: 'Inter', 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
 /* =========================================================
-   СБРОС И БАЗОВЫЕ СТИЛИ
+   СБРОС И БАЗА
    ========================================================= */
 *, *::before, *::after {
   box-sizing: border-box;
@@ -75,7 +74,6 @@ html, body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Тонкий фоновый эффект снежинок/боке (не мешает кликам) */
 body::before {
   content: "";
   position: fixed;
@@ -92,91 +90,201 @@ body::before {
   z-index: 0;
 }
 
-/* =========================================================
-   СКРЫТИЕ НЕАКТИВНЫХ ЭКРАНОВ
-   ========================================================= */
 .hidden,
 [hidden] {
   display: none !important;
 }
 
-/* =========================================================
-   КОНТЕЙНЕРЫ
-   ========================================================= */
-.app,
-.container {
+.app {
   position: relative;
   z-index: 1;
   width: 100%;
-  max-width: 1440px;
+  max-width: 1400px;
   min-height: 100vh;
   margin: 0 auto;
   padding: 24px 32px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 20px;
 }
 
 /* =========================================================
-   БАЗОВЫЙ СТИЛЬ ДЛЯ ВСЕХ КНОПОК (убирает стандартный вид Safari)
+   КНОПКИ И КАРТОЧКИ (ОБЩИЕ)
    ========================================================= */
-button {
+.card {
+  background: var(--surface-strong);
+  border: 1.5px solid var(--gold-dim);
+  border-radius: var(--radius-lg);
+  padding: 28px 32px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: var(--shadow-card);
+}
+
+.card h2 {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--gold-light);
+  margin-bottom: 10px;
+}
+
+.card p {
+  color: var(--muted);
+  font-size: 0.98rem;
+}
+
+.btn {
   appearance: none;
   -webkit-appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   font-family: inherit;
   cursor: pointer;
   border: 1.5px solid var(--gold-dim);
   border-radius: var(--radius-pill);
   background: var(--surface);
   color: var(--text-main);
-  padding: 10px 22px;
-  font-size: 0.95rem;
-  font-weight: 600;
+  padding: 13px 26px;
+  font-size: 1rem;
+  font-weight: 700;
   transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
 }
 
-button:hover:not(:disabled) {
+.btn:hover:not(:disabled) {
   border-color: var(--gold-light);
-  background: rgba(20, 70, 60, 0.9);
+  background: rgba(20, 70, 60, 0.95);
   transform: translateY(-1px);
   box-shadow: var(--shadow-gold);
 }
 
-button:disabled {
+.btn:disabled {
   opacity: 0.45;
   cursor: not-allowed;
 }
 
-.card button,
-.screen-select button {
-  margin-top: 16px;
+.btn-gold {
   background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 100%);
-  color: var(--text-dark);
-  border: none;
-  font-weight: 800;
-  padding: 12px 28px;
-}
-
-.card button:hover:not(:disabled) {
-  filter: brightness(1.06);
-  background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 100%);
-}
-
-button.active,
-button.selected,
-button[aria-pressed="true"] {
-  background: linear-gradient(135deg, var(--gold-light), var(--gold));
   color: var(--text-dark);
   border-color: var(--gold-light);
   font-weight: 800;
+  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.30);
+}
+
+.btn-gold:hover:not(:disabled) {
+  background: linear-gradient(135deg, #fff0b3 0%, var(--gold-light) 100%);
+  color: var(--text-dark);
+}
+
+.btn-ghost {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--gold-dim);
+  color: var(--text-main);
+}
+
+.btn-sm {
+  padding: 8px 16px;
+  font-size: 0.88rem;
+}
+
+.btn.active {
+  background: linear-gradient(135deg, var(--gold-light), var(--gold));
+  color: var(--text-dark);
+  border-color: var(--gold-light);
+}
+
+.control-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.control-label {
+  color: var(--muted);
+  font-size: 0.92rem;
+  font-weight: 600;
+  margin-right: 4px;
 }
 
 /* =========================================================
-   ВЕРХНЯЯ ПАНЕЛЬ (ШАПКА)
+   LANDING (#view-landing)
    ========================================================= */
-.topbar,
-.header {
+.landing {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 18px;
+  padding: 24px 0;
+}
+
+.logo-badge {
+  display: inline-block;
+  padding: 8px 20px;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  border: 1.5px solid var(--gold);
+  color: var(--gold-light);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  box-shadow: var(--shadow-gold);
+}
+
+.title-main {
+  font-size: clamp(2.8rem, 6vw, 4.8rem);
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  background: linear-gradient(135deg, #fff6d1 0%, var(--gold-light) 45%, var(--gold) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  line-height: 1.05;
+}
+
+.subtitle {
+  max-width: 680px;
+  color: var(--muted);
+  font-size: 1.12rem;
+  line-height: 1.5;
+}
+
+.landing-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(280px, 380px));
+  gap: 24px;
+  margin-top: 16px;
+  width: 100%;
+  justify-content: center;
+}
+
+.landing-cards .card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  text-align: left;
+  border-color: var(--gold);
+}
+
+.landing-cards .card .btn {
+  margin-top: auto;
+}
+
+/* =========================================================
+   TV VIEW (#view-tv)
+   ========================================================= */
+.tv-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.tv-topbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -184,439 +292,274 @@ button[aria-pressed="true"] {
   flex-wrap: wrap;
 }
 
-.badge,
-.pill {
+.tv-brand {
+  font-size: 1.4rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  color: var(--gold-light);
+}
+
+.room-pill {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 10px 20px;
+  gap: 10px;
+  padding: 10px 22px;
   background: var(--surface);
-  border: 1.5px solid var(--gold-dim);
+  border: 1.5px solid var(--gold);
   border-radius: var(--radius-pill);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  font-size: 0.95rem;
-  font-weight: 600;
+  font-size: 1rem;
+  color: var(--muted);
+  box-shadow: var(--shadow-gold);
+}
+
+.room-pill strong {
   color: var(--gold-light);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+  font-size: 1.35rem;
+  letter-spacing: 0.12em;
 }
 
-.room-code {
-  color: var(--text-main);
+/* TV Lobby */
+.tv-lobby-grid {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 24px;
+  align-items: start;
 }
 
-.room-code strong {
-  color: var(--gold-light);
-  font-size: 1.15rem;
-  letter-spacing: 0.08em;
+.qr-box {
+  display: inline-flex;
+  padding: 14px;
+  background: #fff;
+  border-radius: var(--radius-md);
+  margin: 12px auto;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.4);
 }
 
-/* =========================================================
-   ТАЙМЕР
-   ========================================================= */
-.timer,
-.timer-circle {
-  width: 76px;
-  height: 76px;
-  border-radius: 50%;
+.join-url {
+  font-size: 0.78rem;
+  color: var(--muted);
+  word-break: break-all;
+  margin-top: 6px;
+}
+
+.players-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 14px;
+  margin: 20px 0;
+  min-height: 110px;
+}
+
+.player-chip {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
+  gap: 8px;
+  padding: 14px 10px;
+  background: var(--surface);
+  border: 1.5px solid var(--gold-dim);
+  border-radius: var(--radius-md);
+  text-align: center;
+}
+
+.player-chip .avatar,
+.avatar-img {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+
+.player-chip .avatar {
+  border: 2px solid var(--gold);
+  overflow: hidden;
+  background: var(--bg-light);
+}
+
+.player-chip .name {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text-main);
+  word-break: break-word;
+}
+
+.vip-tag {
+  position: absolute;
+  top: -10px;
+  right: 8px;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, var(--gold-light), var(--gold));
+  color: var(--text-dark);
+  font-size: 0.68rem;
+  font-weight: 800;
+}
+
+.lobby-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 16px;
+  border-top: 1px solid var(--gold-dim);
+}
+
+/* TV Question Screen */
+.tv-question-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 22px;
+}
+
+.tv-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.q-type-badge,
+.answer-progress {
+  padding: 10px 20px;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  border: 1.5px solid var(--gold-dim);
+  color: var(--gold-light);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.timer-ring {
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
   justify-content: center;
   background: radial-gradient(circle at 30% 30%, var(--bg-light), var(--bg-deep));
-  border: 3px solid var(--gold);
-  box-shadow: var(--shadow-gold), inset 0 0 12px rgba(212, 175, 55, 0.25);
-  font-size: 1.6rem;
-  font-weight: 800;
+  border: 3.5px solid var(--gold);
+  box-shadow: var(--shadow-gold);
+  font-size: 1.9rem;
+  font-weight: 900;
   color: var(--gold-light);
-  line-height: 1;
 }
 
-.timer small,
-.timer-circle span {
-  font-size: 0.62rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--text-muted);
-  margin-top: 2px;
-}
-
-.timer.warning,
-.timer-circle.warning {
+.timer-ring.urgent {
   border-color: var(--danger);
   color: var(--danger);
-  box-shadow: 0 0 24px rgba(248, 113, 113, 0.45);
-  animation: pulse 0.8s infinite alternate;
+  box-shadow: 0 0 26px rgba(248, 113, 113, 0.55);
+  animation: pulse 0.7s infinite alternate;
 }
 
 @keyframes pulse {
   from { transform: scale(1); }
-  to { transform: scale(1.07); }
+  to { transform: scale(1.08); }
 }
 
-/* =========================================================
-   КАРТОЧКА ВОПРОСА
-   ========================================================= */
-.question-card,
-.card {
-  position: relative;
+.q-box {
   background: var(--surface-strong);
   border: 2px solid var(--gold);
   border-radius: var(--radius-lg);
-  padding: 40px 48px;
+  padding: 36px 44px;
   text-align: center;
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
   box-shadow: var(--shadow-card), var(--shadow-gold);
 }
 
-.question-meta,
-.category-badge {
-  display: inline-block;
-  margin-bottom: 18px;
-  padding: 6px 16px;
-  border-radius: var(--radius-pill);
-  background: var(--surface-glass);
-  border: 1px solid var(--gold-dim);
-  color: var(--gold-light);
-  font-size: 0.85rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-}
-
-.question-text,
-.card h1,
-.card h2 {
-  font-size: clamp(1.5rem, 2.8vw, 2.4rem);
-  font-weight: 700;
+.q-text {
+  font-size: clamp(1.5rem, 2.8vw, 2.5rem);
+  font-weight: 800;
   color: var(--text-main);
-  line-height: 1.3;
+  line-height: 1.28;
   text-wrap: balance;
 }
 
-/* =========================================================
-   ВАРИАНТЫ ОТВЕТОВ (СЕТКА 2x2 НА ТВ)
-   ========================================================= */
-.options,
-.answers-grid {
+.explanation-box {
+  margin-top: 18px;
+  padding: 14px 20px;
+  border-radius: var(--radius-md);
+  background: rgba(212, 175, 55, 0.14);
+  border: 1px solid var(--gold-dim);
+  color: var(--gold-light);
+  font-size: 1.05rem;
+}
+
+/* TV Options Grid */
+.options-tv {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 18px;
-  margin-top: 8px;
 }
 
-.option-btn,
-.answer-btn {
+.options-tv.two-col {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.opt-tv {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 16px;
-  width: 100%;
-  padding: 18px 22px;
+  gap: 18px;
+  padding: 20px 24px;
   background: var(--surface);
-  border: 1.5px solid var(--gold-dim);
+  border: 2px solid var(--gold-dim);
   border-radius: var(--radius-md);
+  font-size: 1.3rem;
+  font-weight: 700;
   color: var(--text-main);
-  font-family: inherit;
-  font-size: 1.2rem;
-  font-weight: 600;
-  text-align: left;
-  cursor: pointer;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
-  transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
+  transition: transform 0.2s ease, opacity 0.25s ease, border-color 0.2s ease, background 0.2s ease;
 }
 
-.option-btn:hover:not(:disabled),
-.answer-btn:hover:not(:disabled) {
-  transform: translateY(-2px);
-  border-color: var(--gold-light);
-  background: rgba(20, 70, 60, 0.85);
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35), var(--shadow-gold);
-}
-
-.option-btn:active:not(:disabled),
-.answer-btn:active:not(:disabled) {
-  transform: translateY(0) scale(0.99);
-}
-
-/* Буквенные бейджи A / Б / В / Г */
-.option-letter {
+.opt-diamond {
   flex-shrink: 0;
-  width: 46px;
-  height: 46px;
+  width: 48px;
+  height: 48px;
   border-radius: 12px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.25rem;
-  font-weight: 800;
+  font-size: 1.35rem;
+  font-weight: 900;
   color: #fff;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
 }
 
-.option-btn:nth-child(1) .option-letter,
-.option-a .option-letter {
-  background: linear-gradient(135deg, var(--opt-a-light), var(--opt-a));
+.opt-a .opt-diamond { background: linear-gradient(135deg, var(--opt-a-light), var(--opt-a)); }
+.opt-b .opt-diamond { background: linear-gradient(135deg, var(--opt-b-light), var(--opt-b)); color: var(--text-dark); }
+.opt-c .opt-diamond { background: linear-gradient(135deg, var(--opt-c-light), var(--opt-c)); }
+.opt-d .opt-diamond { background: linear-gradient(135deg, var(--opt-d-light), var(--opt-d)); }
+
+.opt-tv.correct {
+  border-color: var(--success);
+  background: var(--success-bg);
+  box-shadow: 0 0 28px rgba(52, 211, 153, 0.4);
+  transform: scale(1.02);
 }
 
-.option-btn:nth-child(2) .option-letter,
-.option-b .option-letter {
-  background: linear-gradient(135deg, var(--opt-b-light), var(--opt-b));
-  color: var(--text-dark);
+.opt-tv.dimmed {
+  opacity: 0.4;
 }
 
-.option-btn:nth-child(3) .option-letter,
-.option-c .option-letter {
-  background: linear-gradient(135deg, var(--opt-c-light), var(--opt-c));
-}
-
-.option-btn:nth-child(4) .option-letter,
-.option-d .option-letter {
-  background: linear-gradient(135deg, var(--opt-d-light), var(--opt-d));
-}
-
-.option-text {
-  flex: 1;
-}
-
-.option-count {
-  display: inline-flex;
+/* Аватарки проголосовавших прямо на кнопках ТВ */
+.opt-voters {
+  margin-left: auto;
+  display: flex;
   align-items: center;
   gap: 6px;
-  padding: 4px 12px;
-  border-radius: var(--radius-pill);
-  background: rgba(212, 175, 55, 0.16);
-  border: 1px solid var(--gold-dim);
-  color: var(--gold-light);
-  font-size: 0.9rem;
-  font-weight: 700;
-}
-
-/* Состояния кнопок */
-.option-btn.selected,
-.answer-btn.selected {
-  border: 2px solid var(--gold-light);
-  background: linear-gradient(135deg, rgba(212, 175, 55, 0.25), rgba(20, 70, 60, 0.9));
-  box-shadow: 0 0 24px rgba(243, 217, 130, 0.35);
-}
-
-.option-btn.correct,
-.answer-btn.correct {
-  border: 2px solid var(--success);
-  background: var(--success-bg);
-  box-shadow: 0 0 22px rgba(52, 211, 153, 0.35);
-}
-
-.option-btn.wrong,
-.answer-btn.wrong {
-  border: 2px solid var(--danger);
-  background: var(--danger-bg);
-  opacity: 0.78;
-}
-
-/* Убранные варианты после 50/50 */
-.option-btn.eliminated {
-  opacity: 0.22;
-  filter: grayscale(1);
-  pointer-events: none;
-  text-decoration: line-through;
-}
-
-/* =========================================================
-   ПАНЕЛЬ ИГРОКОВ ВНИЗУ (ТВ)
-   ========================================================= */
-.players-bar,
-.scoreboard {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-  flex-wrap: wrap;
-}
-
-.player-card {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-width: 150px;
-  padding: 10px 14px;
-  background: var(--surface);
-  border: 1.5px solid var(--gold-dim);
-  border-radius: var(--radius-md);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
-}
-
-.player-avatar {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  border: 2px solid var(--gold);
-  background: var(--bg-light);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.4rem;
-  overflow: hidden;
-  flex-shrink: 0;
-}
-
-.player-avatar img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.player-info {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.player-name {
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: var(--text-main);
-}
-
-.player-score {
-  font-size: 0.82rem;
-  color: var(--gold-light);
-  font-weight: 600;
-}
-
-.player-status {
-  font-size: 0.7rem;
-  font-weight: 600;
-  padding: 2px 8px;
-  border-radius: var(--radius-pill);
-  margin-left: auto;
-}
-
-.player-status.answered {
-  color: var(--success);
-  background: var(--success-bg);
-}
-
-.player-status.thinking {
-  color: var(--gold-light);
-  background: rgba(212, 175, 55, 0.14);
-}
-
-/* =========================================================
-   КНОПКИ ДЕЙСТВИЙ (СТАРТ / ДАЛЕЕ / ВХОД)
-   ========================================================= */
-.btn-primary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  padding: 16px 32px;
-  background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 100%);
-  color: var(--text-dark);
-  border: none;
-  border-radius: var(--radius-pill);
-  font-family: inherit;
-  font-size: 1.1rem;
-  font-weight: 800;
-  letter-spacing: 0.03em;
-  cursor: pointer;
-  box-shadow: 0 8px 24px rgba(212, 175, 55, 0.35);
-  transition: transform 0.15s ease, filter 0.15s ease;
-}
-
-.btn-primary:hover:not(:disabled) {
-  transform: translateY(-2px);
-  filter: brightness(1.06);
-}
-
-.btn-primary:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-/* =========================================================
-   НОВЫЕ ФИЧИ: ДЖОКЕРЫ, БОНУС x2, «КТО ТАК ОТВЕТИЛ?», НОМИНАЦИИ
-   ========================================================= */
-
-/* Панель джокеров на телефоне */
-.jokers-bar {
-  display: flex;
-  gap: 12px;
-  justify-content: center;
-  margin-top: 12px;
-}
-
-.joker-btn {
-  flex: 1;
-  padding: 12px 16px;
-  border-radius: var(--radius-pill);
-  border: 1.5px solid var(--gold);
-  background: var(--surface);
-  color: var(--gold-light);
-  font-family: inherit;
-  font-size: 0.95rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: transform 0.15s ease, opacity 0.2s ease, background 0.2s ease;
-}
-
-.joker-btn.active-joker {
-  background: linear-gradient(135deg, var(--gold-light), var(--gold));
-  color: var(--text-dark);
-  box-shadow: 0 0 18px rgba(243, 217, 130, 0.5);
-}
-
-.joker-btn:disabled:not(.active-joker) {
-  opacity: 0.35;
-  border-color: var(--gold-dim);
-  cursor: not-allowed;
-}
-
-/* Бейдж «Финальный раунд x2» */
-.bonus-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 16px;
-  border-radius: var(--radius-pill);
-  background: linear-gradient(135deg, var(--gold-light), var(--gold));
-  color: var(--text-dark);
-  font-weight: 800;
-  font-size: 0.9rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  box-shadow: 0 0 20px rgba(212, 175, 55, 0.45);
-  animation: pulse 1.2s infinite alternate;
-}
-
-/* Мини-аватарки на кнопках («Кто так ответил?») */
-.answer-avatars {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  margin-left: auto;
   flex-wrap: wrap;
   justify-content: flex-end;
 }
 
-.mini-avatar {
-  width: 32px;
-  height: 32px;
+.vote-avatar {
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
-  background: var(--bg-deep);
   border: 2px solid var(--gold-light);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.05rem;
-  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4);
+  object-fit: cover;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
   animation: popIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) both;
 }
 
@@ -625,100 +568,323 @@ button[aria-pressed="true"] {
   to { transform: scale(1); opacity: 1; }
 }
 
-/* Карточки номинаций в финале */
-.awards-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 16px;
-  margin-top: 20px;
+/* TV Leaderboard */
+.lb-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
 }
 
-.award-card {
-  padding: 18px 20px;
+.lb-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 22px;
   background: var(--surface);
   border: 1.5px solid var(--gold-dim);
   border-radius: var(--radius-md);
+  font-size: 1.15rem;
+}
+
+.lb-row.first {
+  border-color: var(--gold-light);
+  background: linear-gradient(90deg, rgba(212, 175, 55, 0.22), var(--surface));
+  box-shadow: var(--shadow-gold);
+}
+
+.lb-rank {
+  width: 32px;
+  font-weight: 900;
+  color: var(--gold-light);
+  text-align: center;
+}
+
+.lb-avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+  object-fit: cover;
+}
+
+.lb-avatar-sm {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gold);
+  object-fit: cover;
+}
+
+.lb-delta {
+  margin-left: auto;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--success-bg);
+  color: var(--success);
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.lb-score {
+  margin-left: 12px;
+  min-width: 70px;
+  text-align: right;
+  font-weight: 900;
+  color: var(--gold-light);
+  font-size: 1.25rem;
+}
+
+.lb-row:not(:has(.lb-delta)) .lb-score {
+  margin-left: auto;
+}
+
+/* TV Podium */
+.podium {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 20px;
+  margin: 18px auto 8px;
+  max-width: 720px;
+}
+
+.podium-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 170px;
+}
+
+.podium-avatar {
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  border: 3px solid var(--gold-light);
+  object-fit: cover;
+  margin-bottom: 6px;
+  box-shadow: var(--shadow-gold);
+}
+
+.podium-bar {
+  width: 100%;
+  border-radius: 14px 14px 0 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 16px;
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: var(--text-dark);
+}
+
+.podium-col.p1 .podium-bar { height: 150px; background: linear-gradient(180deg, #fff0b3, var(--gold)); }
+.podium-col.p2 .podium-bar { height: 112px; background: linear-gradient(180deg, #e5e7eb, #9ca3af); }
+.podium-col.p3 .podium-bar { height: 84px;  background: linear-gradient(180deg, #f3c19d, #b45309); }
+
+/* =========================================================
+   PHONE VIEW (#view-phone)
+   ========================================================= */
+.phone-wrap {
+  width: 100%;
+  max-width: 480px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 12px 0 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.phone-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  background: var(--surface);
+  border: 1.5px solid var(--gold-dim);
+  border-radius: var(--radius-pill);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--gold-light);
+}
+
+.field input {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--gold-dim);
+  background: rgba(7, 30, 26, 0.85);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 1.05rem;
+  outline: none;
+}
+
+.field input:focus {
+  border-color: var(--gold-light);
+  box-shadow: var(--shadow-gold);
+}
+
+.code-input {
+  text-transform: uppercase;
+  letter-spacing: 0.28em;
+  font-weight: 900;
+  text-align: center;
+  font-size: 1.4rem !important;
+}
+
+/* Выбор аватара на телефоне */
+.avatar-picker {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.avatar-opt {
+  padding: 6px;
+  border-radius: 14px;
+  border: 2px solid transparent;
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.12s ease;
+}
+
+.avatar-opt .avatar-img {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+}
+
+.avatar-opt.selected {
+  border-color: var(--gold-light);
+  background: rgba(212, 175, 55, 0.22);
+  transform: scale(1.06);
+  box-shadow: var(--shadow-gold);
+}
+
+.status-box {
+  background: var(--surface-strong);
+  border: 1.5px solid var(--gold-dim);
+  border-radius: var(--radius-lg);
+  padding: 24px 20px;
   text-align: center;
   box-shadow: var(--shadow-card);
 }
 
-.award-title {
+.status-box #phone-my-avatar .avatar-img {
+  width: 84px;
+  height: 84px;
+  margin: 0 auto;
+  border: 3px solid var(--gold);
+}
+
+/* Кнопки ответов на телефоне */
+.phone-opts {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  flex: 1;
+}
+
+.phone-opts.two {
+  grid-template-columns: 1fr 1fr;
+}
+
+.phone-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 20px 16px;
+  border: 2px solid rgba(255, 255, 255, 0.18);
+  border-radius: var(--radius-md);
+  color: #fff;
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  transition: transform 0.12s ease, opacity 0.2s ease, border-color 0.15s ease;
+}
+
+.phone-btn span {
+  font-size: 1.6rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.phone-btn small {
   font-size: 1rem;
-  font-weight: 800;
-  color: var(--gold-light);
-  margin-bottom: 6px;
-}
-
-.award-player {
-  font-size: 1.15rem;
   font-weight: 700;
-  color: var(--text-main);
+  text-align: center;
+  line-height: 1.25;
 }
 
-.award-detail {
-  font-size: 0.85rem;
-  color: var(--text-muted);
-  margin-top: 4px;
+.phone-btn.a { background: linear-gradient(135deg, var(--opt-a-light), var(--opt-a)); }
+.phone-btn.b { background: linear-gradient(135deg, var(--opt-b-light), var(--opt-b)); color: var(--text-dark); }
+.phone-btn.c { background: linear-gradient(135deg, var(--opt-c-light), var(--opt-c)); }
+.phone-btn.d { background: linear-gradient(135deg, var(--opt-d-light), var(--opt-d)); }
+
+.phone-btn:active {
+  transform: scale(0.97);
+}
+
+.phone-btn.chosen {
+  border: 3px solid #fff;
+  box-shadow: 0 0 24px rgba(243, 217, 130, 0.6);
+  transform: scale(1.02);
+}
+
+.phone-btn.dimmed {
+  opacity: 0.28;
 }
 
 /* =========================================================
-   АДАПТАЦИЯ ПОД ТЕЛЕФОН (СМАРТФОН-КОНТРОЛЛЕР)
+   АДАПТИВ (ПЛАНШЕТЫ / ТЕЛЕФОНЫ)
    ========================================================= */
-@media (max-width: 768px) {
-  .app,
-  .container {
-    padding: 16px;
-    gap: 16px;
-  }
-
-  .badge,
-  .pill {
-    padding: 8px 14px;
-    font-size: 0.8rem;
-  }
-
-  .timer,
-  .timer-circle {
-    width: 60px;
-    height: 60px;
-    font-size: 1.25rem;
-  }
-
-  .question-card,
-  .card {
-    padding: 24px 18px;
-    border-radius: var(--radius-md);
-  }
-
-  .question-text,
-  .card h1,
-  .card h2 {
-    font-size: 1.25rem;
-  }
-
-  /* На телефоне варианты ответов идут удобным списком в 1 колонку */
-  .options,
-  .answers-grid {
+@media (max-width: 900px) {
+  .landing-cards {
     grid-template-columns: 1fr;
-    gap: 12px;
   }
+  .tv-lobby-grid {
+    grid-template-columns: 1fr;
+  }
+  .options-tv {
+    grid-template-columns: 1fr;
+  }
+}
 
-  .option-btn,
-  .answer-btn {
+@media (max-width: 600px) {
+  .app {
+    padding: 12px 14px;
+  }
+  .card {
+    padding: 20px 18px;
+  }
+  .q-box {
+    padding: 22px 18px;
+  }
+  .opt-tv {
     padding: 14px 16px;
     font-size: 1.05rem;
-    border-radius: 14px;
   }
-
-  .option-letter {
-    width: 40px;
-    height: 40px;
-    font-size: 1.1rem;
-    border-radius: 10px;
-  }
-
-  .player-card {
-    width: 100%;
-    justify-content: flex-start;
+  .podium-col {
+    width: 100px;
   }
 }
