@@ -635,6 +635,162 @@
 
   const urlRoom = new URLSearchParams(location.search).get('room');
   if (urlRoom) showPhoneJoin(urlRoom);
+
+  const player = {
+  id: 'p1',
+  name: 'Макс',
+  avatar: '🦊',
+  score: 0,
+  // Новые поля для джокеров:
+  fiftyFiftyUsed: false,
+  doubleUsed: false,
+  doubleActive: false,     // сбрасывается после каждого вопроса
+  // Новые поля для финальных номинаций:
+  responseTimes: [],       // массив секунд, за которые игрок отвечал
+  usedDoubleOnCorrect: 0,  // сколько раз рискнул и угадал
+  streak: 0,
+  maxStreak: 0
+};
+// Вызывается при нажатии на кнопку «50/50»
+function useFiftyFifty(player, currentQuestion) {
+  if (player.fiftyFiftyUsed || currentQuestion.answered) return;
+  player.fiftyFiftyUsed = true;
+
+  const wrongIndices = [0, 1, 2, 3].filter(i => i !== currentQuestion.correctIndex);
+  // Перемешиваем и выбираем 2 случайных неверных варианта
+  wrongIndices.sort(() => Math.random() - 0.5);
+  const toHide = wrongIndices.slice(0, 2);
+
+  // Скрываем/блокируем их лично на телефоне этого игрока
+  toHide.forEach(idx => {
+    const btn = document.querySelector(`.option-btn[data-index="${idx}"]`);
+    if (btn) {
+      btn.disabled = true;
+      btn.classList.add('eliminated');
+    }
+  });
+
+  // Выключаем кнопку джокера
+  document.getElementById('btn-5050').disabled = true;
+}
+
+// Вызывается при нажатии на кнопку «x2 Удвоение»
+function useDouble(player, currentQuestion) {
+  if (player.doubleUsed || currentQuestion.answered) return;
+  player.doubleUsed = true;
+  player.doubleActive = true;
+
+  document.getElementById('btn-double').disabled = true;
+  document.getElementById('btn-double').classList.add('active-joker');
+}
+function calculatePoints(basePoints, isFinalRound, player) {
+  let points = basePoints;
+
+  if (isFinalRound) {
+    points *= 2; // Догоняющий бонус
+  }
+  if (player.doubleActive) {
+    points *= 2; // Если нажал «Удвоение» — итого вплоть до x4!
+  }
+
+  return points;
+}
+// answers — объект вида { playerId: optionIndex }
+function showWhoAnswered(players, answers) {
+  // Сначала чистим старые аватарки, если были
+  document.querySelectorAll('.answer-avatars').forEach(el => el.innerHTML = '');
+
+  players.forEach(player => {
+    const chosenIdx = answers[player.id];
+    if (chosenIdx === undefined) return; // не успел ответить
+
+    const btn = document.querySelector(`.option-btn[data-index="${chosenIdx}"]`);
+    if (!btn) return;
+
+    let container = btn.querySelector('.answer-avatars');
+    if (!container) {
+      container = document.createElement('div');
+      container.className = 'answer-avatars';
+      btn.appendChild(container);
+    }
+
+    const avatarBadge = document.createElement('span');
+    avatarBadge.className = 'mini-avatar';
+    avatarBadge.title = player.name;
+    avatarBadge.textContent = player.avatar; // или <img src="...">
+    container.appendChild(avatarBadge);
+  });
+}
+
+// Пример последовательности показа на ТВ:
+function finishQuestion(players, answers, correctIndex) {
+  showWhoAnswered(players, answers);
+
+  setTimeout(() => {
+    // Через 2.5 секунды подсвечиваем правильный и неверные ответы
+    document.querySelectorAll('.option-btn').forEach((btn, idx) => {
+      btn.classList.add(idx === correctIndex ? 'correct' : 'wrong');
+    });
+  }, 2500);
+}
+function getAwards(players) {
+  if (!players.length) return [];
+
+  const getAvgTime = (p) => {
+    if (!p.responseTimes.length) return 999;
+    return p.responseTimes.reduce((a, b) => a + b, 0) / p.responseTimes.length;
+  };
+
+  // Сортируем по среднему времени ответа
+  const bySpeed = [...players].sort((a, b) => getAvgTime(a) - getAvgTime(b));
+  const fastest = bySpeed[0];
+  const slowest = bySpeed[bySpeed.length - 1];
+
+  // Самый рисковый — кто угадал с удвоением (или хотя бы использовал его)
+  const riskTaker = players.find(p => p.usedDoubleOnCorrect > 0)
+    || players.find(p => p.doubleUsed);
+
+  // Несгибаемый — самая длинная серия верных ответов
+  const byStreak = [...players].sort((a, b) => b.maxStreak - a.maxStreak);
+  const streakMaster = byStreak[0];
+
+  const awards = [];
+
+  if (fastest && fastest.responseTimes.length > 0) {
+    awards.push({
+      title: '⚡ Самый быстрый палец',
+      player: fastest,
+      detail: `В среднем ${getAvgTime(fastest).toFixed(1)} сек`
+    });
+  }
+
+  if (slowest && slowest.id !== fastest?.id && slowest.responseTimes.length > 0) {
+    awards.push({
+      title: '🧊 Невозмутимый',
+      player: slowest,
+      detail: `Думал в среднем ${getAvgTime(slowest).toFixed(1)} сек`
+    });
+  }
+
+  if (riskTaker) {
+    awards.push({
+      title: '🎲 Главный рисковый',
+      player: riskTaker,
+      detail: riskTaker.usedDoubleOnCorrect > 0 ? 'Удвоение зашло!' : 'Не побоялся рискнуть'
+    });
+  }
+
+  if (streakMaster && streakMaster.maxStreak >= 2) {
+    awards.push({
+      title: '🔥 Мастер серии',
+      player: streakMaster,
+      detail: `${streakMaster.maxStreak} верных подряд`
+    });
+  }
+
+  return awards;
+}
+
 </script>
 </body>
 </html>
