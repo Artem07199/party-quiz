@@ -202,8 +202,17 @@
   const socket = io();
 
   // ВСТАВЬТЕ СЮДА ВАШ ОБЪЕКТ AVATAR_IMAGES ИЗ СТАРОГО index-6_2.html БЕЗ ИЗМЕНЕНИЙ
-  const AVATAR_IMAGES = {};
-  const AVATARS = ["av1", "av2", "av3", "av4", "av5", "av6", "av7", "av8", "av9", "av10", "av11", "av12"];
+  const AVATAR_IMAGES = {
+  av1: "avatars/av1.png",
+  av2: "avatars/av2.png",
+  av3: "avatars/av3.png",
+  av4: "avatars/av4.png",
+    av5: "avatars/av5.png",
+    av6: "avatars/av6.png",
+    av7: "avatars/av7.png",
+    av8: "avatars/av8.png",
+};
+const AVATARS = Object.keys(AVATAR_IMAGES);
 
   function renderAvatar(a, cls = 'avatar-img') {
     if (AVATAR_IMAGES[a]) {
